@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>reglog</title>
+    <link href="css/styles.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+
+    <div id="navmenu"></div>
+
+    <div class="sect">
+        <p>
+            <input type="text" id="surTbox" placeholder="Фамилия" />
+        </p>
+        <p>
+            <input type="text" id="nameTbox" placeholder="Имя" />
+        </p>
+        <p>
+            <input type="text" id="fathTbox" placeholder="Отчество" />
+        </p>
+        <p>
+            <input type="text" id="seatTbox" placeholder="Место" />
+        </p>
+        <p>
+            <input id="buyBtn" type="button" value="Купить" />
+        </p>
+        <p id="msg"></p>
+    </div>
+
+</body>
+</html>
+
+<script src="js/getUserInfo.js" type="text/javascript"></script>
+
+<script src="js/navmenu.js" type="text/javascript"></script>
+
+<script>
+
+    var userInfo = null;
+
+    async function onload() {
+        userInfo = await getUserInfo();
+        if (userInfo != null) {
+            console.log("user login: " + userInfo.login);
+        }
+        else {
+            //redirectToReglog();
+        }
+        if (sessionStorage.getItem("buyTripId") != null)
+        {
+            //alert(sessionStorage.getItem("buyTripId"));
+        }
+        else
+        {
+            console.log("error");
+            window.location.href = "/index";
+        }
+        printNavmenu();
+    }
+    onload();
+
+    async function buy()
+    {
+        const trip = sessionStorage.getItem("buyTripId");
+        const user = userInfo.id;
+        const sur = document.getElementById("surTbox").value;
+        const name = document.getElementById("nameTbox").value;
+        const fath = document.getElementById("fathTbox").value;
+        const seat = document.getElementById("seatTbox").value;
+
+        if (trip == null || user == null)
+        {
+            console.log("error while getting tripId or user");
+            return;
+        }
+
+        const resp = await fetch(`/api/tickets/add`,
+            {
+                method: "POST",
+                headers:
+                {
+                    "Authorization": `Bearer ${userInfo.token}`,
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    tripId: trip,
+                    userId: user,
+                    surname: sur,
+                    name: name,
+                    fathername: fath,
+                    seat: seat
+                })
+            });
+
+        if (resp.ok) {
+            const respJson = await resp.json();
+            return respJson;
+            //alert("ok!!!");
+        }
+    }
+
+    document.getElementById("buyBtn").addEventListener("click", () => {
+        buy();
+        //window.location.href = "/index";
+    })
+
+</script>

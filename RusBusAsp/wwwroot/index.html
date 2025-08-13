@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Главная</title>
+    <link href="css/styles.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+
+    <div id="navmenu"></div>
+
+    <div class="sect">
+        <p>
+            <select id="tripList" style="width: 200px">
+            </select>
+        </p>
+        <p>
+            <input class="btn" id="buyBtn" type="button" value="Купить" />
+        </p>
+    </div>
+
+</body>
+</html>
+
+<script src="js/getUserInfo.js" type="text/javascript"></script>
+
+<script src="js/navmenu.js" type="text/javascript"></script>
+
+<script>
+
+    var userInfo = null;
+
+    async function onload() {
+        userInfo = await getUserInfo();
+        if (userInfo != null) {
+            console.log("user login: " + userInfo.login);
+        }
+        else {
+            //redirectToReglog();
+        }
+        printNavmenu();
+        getTripsBtn();
+    }
+    onload();
+
+    async function getBus(id) {
+        const resp = await fetch(`/api/buses/${id}`,
+            {
+                method: "GET",
+                headers:
+                {
+                    //"Authorization": `Bearer ${userInfo.token}`,
+                    "Accept": "application/json",
+                }
+            });
+
+        if (resp.ok) {
+            const respJson = await resp.json();
+            return respJson;
+        }
+
+        return null;
+    }
+
+    async function getCity(id) {
+        const resp = await fetch(`/api/cities/${id}`,
+            {
+                method: "GET",
+                headers:
+                {
+                    //"Authorization": `Bearer ${userInfo.token}`,
+                    "Accept": "application/json",
+                }
+            });
+
+        if (resp.ok) {
+            const respJson = await resp.json();
+            return respJson;
+        }
+
+        return null;
+    }
+
+    async function getTrips() {
+        const resp = await fetch("/api/trips",
+            {
+                method: "GET",
+                headers:
+                {
+                    //"Authorization": `Bearer ${userInfo.token}`,
+                    "Accept": "application/json",
+                }
+            });
+
+        if (resp.ok) {
+            const respJson = await resp.json();
+            return respJson;
+        }
+
+        return null;
+    }
+    async function getTrip(id) {
+        const resp = await fetch(`/api/trips/${id}`,
+            {
+                method: "GET",
+                headers:
+                {
+                    //"Authorization": `Bearer ${userInfo.token}`,
+                    "Accept": "application/json",
+                }
+            });
+
+        if (resp.ok) {
+            const respJson = await resp.json();
+            return respJson;
+        }
+
+        return null;
+    }
+
+    async function getTripsBtn() {
+        var trips = await getTrips();
+        console.log("ok!!!");
+
+        if (trips == null) { console.log("you oshibka"); return; }
+
+        var tripList = document.getElementById("tripList");
+        var tripsStr = "";
+        for (var i = 0; i < trips.length; i++) {
+            var bus = await getBus(trips[i].busId);
+            var start = await getCity(trips[i].startId);
+            var end = await getCity(trips[i].endId);
+
+            const date = new Date(trips[i].date);
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const formattedDate = date.toLocaleDateString('ru-RU', options);
+
+            tripsStr += `<option value=${JSON.stringify(trips[i])}>${formattedDate}, ${start.name}--${end.name}, ${bus.number}</option>`;
+        }
+        tripList.innerHTML = tripsStr;
+    }
+
+    async function buyBtn() {
+        if (userInfo == null) {
+            alert("Зарегистрируйтесь.");
+            return;
+        }
+        var tripSelect = document.getElementById("tripList");
+        var selected = JSON.parse(tripSelect[tripSelect.selectedIndex].value);
+        //var trip = await getTrip(selected.id);
+        //alert(`${JSON.stringify(trip)}\nuser: ${userInfo.login}`);
+        sessionStorage.setItem('buyTripId', selected.id);
+        window.location.href = 'buy';
+    }
+    document.getElementById("buyBtn").addEventListener("click", buyBtn);
+
+</script>

@@ -1,0 +1,46 @@
+erDiagram
+    User {
+        string Id
+
+        string Login
+        string Password
+        Role Role
+    }
+
+    Bus {
+        string Id
+
+        string Number
+        int Seats
+    }
+    
+    City {
+        string Id
+
+        string Name
+    }
+
+    Ticket {
+        string Id
+
+        string TripId
+        string UserId
+    }
+
+    Trip {
+        string Id
+        
+        string BusId
+        string StartId
+        string EndId
+
+        DateTime Date
+    }
+
+    User ||--o{ Ticket : ""
+
+    Trip ||--o{ Ticket : ""
+    
+    Trip |o--||  Bus : ""
+
+    Trip }o--|| City : ""

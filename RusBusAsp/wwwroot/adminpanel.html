@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>adminpanel</title>
+    <link href="css/styles.css" type="text/css" rel="stylesheet" />
+    <style>
+        .entity {
+            border: 1px solid;
+            margin: 5px;
+            padding: 5px;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navmenu"></div>
+
+    <div class="entity">
+        <label>Пользователи</label>
+        <p>
+            <select id="userList" style="width: 400px">
+            </select>
+        </p>
+        <p>
+            <input id="getUsersBtn" type="button" value="Обновить список" />
+        </p>
+        <p>
+            <input type="text" placeholder="id" id="userIdTBox" />
+            <input type="text" placeholder="login" id="userLogTBox" />
+            <input type="text" placeholder="password" id="userPwTBox" />
+        </p>
+        <p>
+            <input id="addUserBtn" type="button" value="Добавить" />
+            <input id="getUserDataBtn" type="button" value="Получить данные" />
+            <input id="changeUserBtn" type="button" value="Изменить по ID" />
+            <input id="deleteUserBtn" type="button" value="Удалить по ID" />
+        </p>
+    </div>
+
+    <div class="entity">
+        <label>Автобусы</label>
+        <p>
+            <select id="busList" style="width: 400px">
+            </select>
+        </p>
+        <p>
+            <input id="getBusesBtn" type="button" value="Обновить список" />
+        </p>
+        <p>
+            <input type="text" placeholder="id" id="busIdTBox" />
+            <input type="text" placeholder="number" id="busNumberTBox" />
+            <input type="text" placeholder="seats" id="busSeatsTBox" />
+        </p>
+        <p>
+            <input id="addBusBtn" type="button" value="Добавить" />
+            <input id="getBusDataBtn" type="button" value="Получить данные" />
+            <input id="changeBusBtn" type="button" value="Изменить по ID" />
+            <input id="deleteBusBtn" type="button" value="Удалить по ID" />
+        </p>
+    </div>
+
+    <div class="entity">
+        <label>Города</label>
+        <p>
+            <select id="cityList" style="width: 400px">
+            </select>
+        </p>
+        <p>
+            <input id="getCitiesBtn" type="button" value="Обновить список" />
+        </p>
+        <p>
+            <input type="text" placeholder="id" id="cityIdTBox" />
+            <input type="text" placeholder="name" id="cityNameTBox" />
+        </p>
+        <p>
+            <input id="addCityBtn" type="button" value="Добавить" />
+            <input id="getCityDataBtn" type="button" value="Получить данные" />
+            <input id="changeCityBtn" type="button" value="Изменить по ID" />
+            <input id="deleteCityBtn" type="button" value="Удалить по ID" />
+        </p>
+    </div>
+
+    <div class="entity">
+        <label>Поездки</label>
+        <p>
+            <select id="tripList" style="width: 400px">
+            </select>
+        </p>
+        <p>
+            <input id="getTripsBtn" type="button" value="Обновить списки" />
+        </p>
+        <div>
+            <p>
+                <input type="text" placeholder="id" id="tripIdTBox" />
+            </p>
+            <p>
+                <label for="tripBusList">Автобус</label>
+                <select id="tripBusList" style="width: 400px"></select>
+            </p>
+            <p>
+                <label for="tripStartList">Начало</label>
+                <select id="tripStartList" style="width: 400px"></select>
+            </p>
+            <p>
+                <label for="tripEndList">Конец</label>
+                <select id="tripEndList" style="width: 400px"></select>
+            </p>
+            <p>
+                <input type="datetime-local" id="tripDate" />
+            </p>
+        </div>
+        <p>
+            <input id="addTripBtn" type="button" value="Добавить" />
+            <input id="getTripDataBtn" type="button" value="Получить данные" />
+            <input id="changeTripBtn" type="button" value="Изменить по ID" />
+            <input id="deleteTripBtn" type="button" value="Удалить по ID" />
+        </p>
+    </div>
+
+</body>
+</html>
+
+<script src="js/getUserInfo.js" type="text/javascript"></script>
+
+<script src="js/navmenu.js" type="text/javascript"> </script>
+
+<script src="js/adminpanel.js" type="text/javascript"></script>
+
+<script>
+</script>

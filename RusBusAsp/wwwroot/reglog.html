@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>reglog</title>
+    <link href="css/styles.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+
+    <div id="navmenu"></div>
+
+    <div class="sect">
+        <p>
+            <input type="text" id="logTbox" placeholder="Логин" />
+        </p>
+        <p>
+            <input type="text" id="pwTbox" placeholder="Пароль" />
+        </p>
+        <p>
+            <input class="btn" id="regBtn" type="button" value="Зарегистрироваться" />
+            <input class="btn" id="logBtn" type="button" value="Войти" />
+        </p>
+        <p id="msg"></p>
+    </div>
+
+</body>
+</html>
+
+<script src="js/getUserInfo.js" type="text/javascript"></script>
+
+<script src="js/navmenu.js" type="text/javascript"></script>
+
+<script>
+
+    var userInfo = null;
+
+    async function onload() {
+        userInfo = await getUserInfo();
+        if (userInfo != null) {
+            console.log("user login: " + userInfo.login);
+            redirectToProfile();
+        }
+        else {
+            //redirectToReglog();
+        }
+        printNavmenu();
+    }
+    onload();
+
+    async function register() {
+        const log = document.getElementById("logTbox").value;
+        const pw = document.getElementById("pwTbox").value;
+
+        const resp = await fetch
+            (
+                "/api/auth/register",
+                {
+                    method: "POST",
+                    headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        login: log,
+                        password: pw
+                    }),
+                }
+            );
+
+
+        const respJson = await resp.json();
+        //document.getElementById("msg").textContent = JSON.stringify(respJson);
+    }
+
+    async function login() {
+        const log = document.getElementById("logTbox").value;
+        const pw = document.getElementById("pwTbox").value;
+
+        const resp = await fetch
+            (
+                "/api/auth/login",
+                {
+                    method: "POST",
+                    headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        login: log,
+                        password: pw
+                    }),
+                }
+            );
+
+        const respJson = await resp.json();
+        //console.log(document.getElementById("msg").textContent = JSON.stringify(respJson));
+
+        if (resp.ok === true) {
+            token = respJson.token;
+            localStorage.setItem('jwtToken', token);
+            window.location.href = '/profile';
+        }
+    }
+
+    document.getElementById("regBtn").addEventListener("click", () => {
+        register();
+    })
+    document.getElementById("logBtn").addEventListener("click", () => {
+        login();
+    })
+
+</script>
